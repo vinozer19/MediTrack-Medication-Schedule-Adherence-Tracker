@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="MediTrack medication schedule and adherence tracker">
+<title>MediTrack — Medication Schedule & Adherence Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" aria-label="Main navigation">
+    <div class="brand"><span class="brand-mark">✚</span><div><strong>MediTrack</strong><small>Medication tracker</small></div></div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard">⌂ <span>Dashboard</span></button>
+      <button class="nav-item" data-view="schedule">◷ <span>Schedule</span></button>
+      <button class="nav-item" data-view="medications">▣ <span>Medications</span></button>
+      <button class="nav-item" data-view="analytics">◒ <span>Analytics</span></button>
+      <button class="nav-item" data-view="calendar">▦ <span>Calendar</span></button>
+    </nav>
+    <div class="sidebar-note"><strong>Privacy first</strong><p>Your data stays in this browser using LocalStorage.</p></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Medication companion</p>
+        <h1 id="pageTitle">Good morning</h1>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="notificationBtn" aria-label="Enable reminder notifications">🔔</button>
+        <button class="primary" id="addBtn">＋ Add medication</button>
+      </div>
+    </header>
+
+    <div id="notice" class="notice" role="status" aria-live="polite"></div>
+    <section id="appView"></section>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><p class="eyebrow">Medication setup</p><h2 id="modalTitle">Add medication</h2></div><button class="close" id="closeModal" aria-label="Close">×</button></div>
+    <form id="medForm">
+      <div class="form-grid">
+        <label>Medication name<input required name="name" placeholder="e.g. Vitamin D" maxlength="80"></label>
+        <label>Dosage label<input required name="dosage" placeholder="e.g. 500 mg" maxlength="40"></label>
+        <label>Frequency<select name="frequency"><option value="Once daily">Once daily</option><option value="Twice daily">Twice daily</option><option value="Three times daily">Three times daily</option><option value="As needed">As needed</option></select></label>
+        <label>Reminder time<input required type="time" name="time"></label>
+        <label>Start date<input required type="date" name="start"></label>
+        <label>End date<input required type="date" name="end"></label>
+        <label class="full">Notes<textarea name="notes" rows="3" placeholder="Optional personal note"></textarea></label>
+      </div>
+      <div class="form-foot"><span class="muted">Tracking only — no diagnosis or treatment advice.</span><button class="primary" type="submit">Save medication</button></div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
